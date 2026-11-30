@@ -1,10 +1,10 @@
 # BÀI LÀM – ĐÁNH GIÁ NĂNG LỰC FRONTEND (K24)
 
 - **Mã đề:** 04
-- **Họ tên:**
-- **Lớp:**
-- **Link repository:**
-- **Hệ điều hành (Windows/macOS):**
+- **Họ tên:*Đỗ Khắc Quyền*
+- **Lớp:*KS24-CNTT4*
+- **Link repository:*https://github.com/DoKhacQuyen94/-GNL_Frontend*
+- **Hệ điều hành (Windows/macOS):*Windows*
 - **Mã commit P2 đã nộp trước phút 90 (gõ `git log --oneline -1`):**
 - **Phiên bản Node.js (gõ `node -v`):**
 
