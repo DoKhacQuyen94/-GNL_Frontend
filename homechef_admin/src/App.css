@@ -3,4 +3,73 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2937;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.title{
+  background-color: rgb(181, 11, 11);
+  color: #ffffff;
+  padding: 25px;
+  margin: 0;
+  font-size: 25px;
+}
+.list-menu,.outlet{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.add-button{
+  border-radius:5px;
+  border: none;
+  background-color: rgb(181, 11, 11);
+  color: rgb(226, 216, 216);
+  padding: 10px;
+
+}
+.product-table{
+  padding: 10px;
+  width: 60%;
+  text-align: left;
+  border-collapse: collapse;
+}
+th{
+  background-color: #d8d8d8;
+}
+th,td{
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px;
+}
+.btn{
+  text-align: center;
+}
+.delete,.edit{
+  margin: 3px;
+  border-radius: 5px;
+  padding: 10px;
+  background: none;
+}
+.delete{
+  color: #ff5b5b;
+  border: 1px solid #ff5b5b;
+}
+.edit{
+  color: rgb(90, 90, 90);
+  border: 1px solid rgb(164, 164, 164);
+}
+.status-active{
+  background-color: rgb(109, 227, 130);
+  color: rgb(4, 87, 19);
+  padding: 5px;
+  border-radius: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+.status-inactive{
+  background-color: rgb(172, 177, 173);
+  color: rgb(72, 74, 72);
+  padding: 5px;
+  border-radius: 15px;
+  text-align: center;
+  font-weight: 600;
 }
