@@ -1,17 +1,15 @@
-import React from 'react'
-import { Outlet } from 'react-router-dom'
+import React from 'react';
+import { Outlet } from 'react-router-dom';
 
+// Bố cục chung (Layout): gồm thẻ <header> và thẻ <main> theo đúng yêu cầu Mục 4.1.1
 export default function HomeChef() {
   return (
-    <div>
-        <h1 className='title'>HomeChef Admin</h1>
-        <div className='list-menu'>
-            <h1 className='sp'>Sản phẩm</h1>
-            <button className='add-button'>Thêm sản phẩm</button>
-        </div>
-        <div className='outlet'>
-            <Outlet/>
-        </div>
+    <div className="app-layout">
+      <header className="title">HomeChef Admin</header>
+      <main className="main-container">
+        <Outlet />
+      </main>
     </div>
-  )
+  );
 }
+

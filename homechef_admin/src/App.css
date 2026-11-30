@@ -1,75 +1,342 @@
-/* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+/* CSS cho bài làm HomeChef Admin */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  padding: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2937;
-  box-sizing: border-box;
-  padding: 0;
+  background-color: #f9fafb;
 }
 
-.title{
+.title {
   background-color: rgb(181, 11, 11);
   color: #ffffff;
-  padding: 25px;
+  padding: 18px 24px;
   margin: 0;
-  font-size: 25px;
+  font-size: 22px;
+  font-weight: 700;
 }
-.list-menu,.outlet{
+
+.main-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.page-header {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
+  margin-bottom: 16px;
 }
-.add-button{
-  border-radius:5px;
+
+.sp {
+  margin: 0;
+  font-size: 26px;
+}
+
+.add-button {
+  border-radius: 6px;
   border: none;
   background-color: rgb(181, 11, 11);
-  color: rgb(226, 216, 216);
-  padding: 10px;
-
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
-.product-table{
-  padding: 10px;
-  width: 60%;
+
+/* Thanh tìm kiếm và bộ lọc (Mục 4.3.1) */
+.filter-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.filter-select {
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff;
+}
+
+/* Bảng sản phẩm */
+.product-table {
+  width: 100%;
   text-align: left;
   border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
-th{
-  background-color: #d8d8d8;
+
+.product-table th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+  color: #374151;
 }
-th,td{
+
+.product-table th,
+.product-table td {
   border-bottom: 1px solid #e5e7eb;
-  padding: 10px;
+  padding: 12px;
 }
-.btn{
-  text-align: center;
+
+.out-of-stock {
+  color: #dc2626;
+  font-weight: 600;
 }
-.delete,.edit{
-  margin: 3px;
+
+.action-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.delete,
+.edit {
   border-radius: 5px;
-  padding: 10px;
-  background: none;
+  padding: 6px 12px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
 }
-.delete{
-  color: #ff5b5b;
-  border: 1px solid #ff5b5b;
+
+.delete {
+  color: #ef4444;
+  border: 1px solid #fca5a5;
 }
-.edit{
-  color: rgb(90, 90, 90);
-  border: 1px solid rgb(164, 164, 164);
+
+.edit {
+  color: #374151;
+  border: 1px solid #d1d5db;
 }
-.status-active{
-  background-color: rgb(109, 227, 130);
-  color: rgb(4, 87, 19);
-  padding: 5px;
-  border-radius: 15px;
-  text-align: center;
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
   font-weight: 600;
 }
-.status-inactive{
-  background-color: rgb(172, 177, 173);
-  color: rgb(72, 74, 72);
-  padding: 5px;
-  border-radius: 15px;
+
+.status-active {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-inactive {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+/* Trạng thái loading, lỗi, rỗng */
+.state-box {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 32px 16px;
   text-align: center;
+  color: #4b5563;
+}
+
+.error-box {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.retry-button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: rgb(181, 11, 11);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Phân trang (Mục 4.3.2) */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.page-btn {
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-current {
   font-weight: 600;
+  font-size: 14px;
+}
+
+/* Form thêm / sửa sản phẩm (Mục 4.2.2 & 4.2.4) */
+.form-page {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.form-page h1 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Hộp thoại xác nhận xoá (Mục 4.2.5) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.confirm-dialog {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-dialog h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Thông báo Toast (Mục 4.2.3 & 4.2.5) */
+.toast-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #166534;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+}
+
+
+/* Responsive trên điện thoại dưới 768px (Mục 4.1.4) */
+@media (max-width: 767px) {
+  .product-table thead {
+    display: none;
+  }
+
+  .product-table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .product-table {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .product-table tr {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+  }
+
+  .product-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+    text-align: right;
+  }
+
+  .product-table td:last-child {
+    border-bottom: none;
+  }
+
+  .product-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6b7280;
+    text-align: left;
+    margin-right: 12px;
+  }
 }
